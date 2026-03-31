@@ -1,12 +1,22 @@
+// ✔ You must utilize at least one class to represent aspects of the game
+// ✔ The class must have at least one instance variable
+// ✔ one constructor
+// ✔ one accessor or mutator
+// ✔ at least one "special" method that is called in the program execution
+// ✔ one loop and conditional
+
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.*;
 import javax.swing.*;
 
 public class Game {
+
+    // instance variables
     private int framecount = 0;
     private int counter = 0;
     private boolean hard = false;
+    private int speedMultiplier = 1;
 
     private JFrame frame = null;
     private JButton button = null;
@@ -14,11 +24,16 @@ public class Game {
     private Timer timer = null;
     private JFrame gameMenu = null;
 
-    public static boolean hitCorner = false;
 
-    public Game(boolean hard, JFrame gameMenu) {
-        this.hard = hard;
+    // constructor with params
+    public Game(JFrame gameMenu) {
         this.gameMenu = gameMenu;
+    }
+
+    // default constructor
+    public Game() {
+        this.hard = false;
+        this.gameMenu = null;
     }
 
     public void startGame() {
@@ -28,7 +43,6 @@ public class Game {
         label = new JLabel();
 
         // frame time and score label
-
         label.setBounds(0, 490, 500, 40);
         label.setFont(new Font(null, 0, 20));
         label.setForeground(new Color(255, 255, 255));
@@ -36,13 +50,11 @@ public class Game {
         label.setOpaque(true);
 
         // red button
-
         button.setBackground(new Color(255,0,0));
         button.setBounds(50,100,40,20);
         button.getInputMap().put(KeyStroke.getKeyStroke("SPACE"), "none");
 
         // game frame
-
         frame.setLayout(null);
         frame.setVisible(true);
         frame.add(button);
@@ -50,21 +62,22 @@ public class Game {
         frame.setResizable(false);
         frame.setSize(500,560);
         frame.setLocationRelativeTo(null);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.addWindowListener(new WindowAdapter() {
-            @Override
-            public void windowClosing(WindowEvent e) { System.exit(0); }
-        });
+        Start.autoKill(frame);
+
 
         ButtonBounds btnMove = new ButtonBounds(button);
 
         // callbacks
-
         ActionListener task = new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 framecount += 1;
-                label.setText("F: " + Integer.toString(framecount) + "  Score: " + Integer.toString(counter * 10) + " Hit Corner:" + Boolean.toString(hitCorner));
-                btnMove.ButtonMove(false);
+                label.setText("F: " + Integer.toString(framecount) + "  Score: " + Integer.toString(getScore()));
+
+                // loop
+                for (int i = 0; i < speedMultiplier; i++) {
+                    btnMove.ButtonMove(false);
+                }
+
                 if (hard == true) {
                     frame.setLocation(btnMove.buttonx,btnMove.buttony);
                     frame.setSize(500, 560);
@@ -89,20 +102,36 @@ public class Game {
             @Override
             public void mouseClicked(MouseEvent e) {
                 if (framecount > 60) {
-
-                    counter = 0;
+                    cleanup();
                     gameMenu.setVisible(true);
-
-                    // hopefully picked up by gc?
-                    frame.setVisible(false);
-                    timer.stop();
-                    timer = null;
-                    frame = null;
-                    button = null;
-                    label = null;
                 }
             }
         });
 
     }
+
+    // accessor
+    public int getScore() {
+        return counter * 10;
+    }
+
+    // mutator
+    public void setHardMode(boolean hard) {
+        this.hard = hard;
+    }
+
+    private void cleanup() {
+        // no more memory leak
+        if (timer != null) {
+            timer.stop();
+        }
+        frame.setVisible(false);
+        frame.dispose();
+        frame = null;
+        button = null;
+        label = null;
+        timer = null;
+        System.gc(); // actually works???
+    }
+
 }

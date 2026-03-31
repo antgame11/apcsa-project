@@ -1,0 +1,63 @@
+1. Program Design Questions
+
+1) What is your object creating class going to be? What instance variable(s) will this class have?
+
+Creating the game program
+
+2) What will your default constructor do?
+
+My default constructor will most likely start the game
+
+3) Do you need a parameter constructor? Why or why not?
+
+I will probably need a parameter constructor to make it easier for me to pass stuff to my other classes, like window data or block data.
+
+4) Does your object need accessor and/or mutator methods? Which ones need them and why?
+
+I'll probably use accessor methods to get the score, and maybe a mutator method to set game mode or something.
+
+5) List the "special" methods for the object you think you will need, and briefly describe how you will use them in your program.
+
+startGame, handle all game logic.
+
+6) Create a UML diagram for the class you described above.
+
+Game
+- framecount: int
+- counter: int
+- hard: boolean
+- frame: JFrame
+- label: JLabel
+- timer: Timer
+- gameMenu: JFrame
++ Game()
++ Game(gameMenu: JFrame) void
++ getScore() int
++ setHardMode(hard: boolean) void
+
+7) What static method will you be creating and how will it be used in your program
+
+I created a static method that simply manages the closing window action.
+Before I made that, whenever I closed the window the java program would keep running.
+
+3. Reflection Questions
+
+1) What were the most challenging aspects of designing and implementing your project?
+
+The most challenging aspect was learning the swing library, but with a little bit of google,
+I got it working. Another thing was figuring out how to make a timer, swing had me covered there too.
+I also noticed a memory leak. Whenever I started a new game, the java program used another 5mb of memory. 
+I learned out how to dispose of the frame and then call the garbage collector to clear the memory.
+
+2) How did you decide on the structure of your classes and methods for this project?
+
+I decided on the structure of the classes and methods just by playing around and seeing what would be best.
+ButtonBounds handles all my button logic, so in the future I could technically easily add another button if needed.
+I like having a method I can easily call to move the button, with no return value.
+My game class is a bit messy with the classes, I have one big method with 90% of the logic.
+
+3) If you were to extend this project further, what additional features or improvements would you consider?
+
+• I would add a "decoy" box that when you click it the game ends
+• I would clean up my code and make it less stacked
+• I would make the box get bigger or smaller based on game mode

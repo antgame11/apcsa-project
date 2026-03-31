@@ -13,7 +13,6 @@ public class Start {
         JCheckBox hardMode = new JCheckBox("Hard Mode");
 
         // game info
-
         gameInfo.setBounds(25,70,500, 120);
         gameInfo.setHorizontalAlignment(SwingConstants.CENTER);
         gameInfo.setFont(new Font(null, 0, 30));
@@ -24,7 +23,6 @@ public class Start {
         hardMode.setBounds(140,290,200, 40);
 
         // game menu
-
         gameMenu.setLayout(null);
         gameMenu.setSize(500, 500);
         gameMenu.setResizable(false);
@@ -33,23 +31,28 @@ public class Start {
         gameMenu.add(gameStart);
         gameMenu.add(hardMode);
         gameMenu.setVisible(true);
-        gameMenu.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        autoKill(gameMenu);
 
 
         // callbacks
-
-        
-
-
         gameStart.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                game = new Game(hardMode.isSelected(), gameMenu);
+                game = new Game(gameMenu);
+                game.setHardMode(hardMode.isSelected());
                 game.startGame();
                 gameMenu.setVisible(false);
             }
         });
 
         // Game.startGame(true);
+    }
+
+    // static method
+    public static void autoKill(JFrame frame) {
+        frame.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) { System.exit(0); }
+        });
     }
 }

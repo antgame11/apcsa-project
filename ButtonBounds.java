@@ -11,7 +11,7 @@ public class ButtonBounds {
     }
 
     public void ButtonMove(boolean force) {
-        // really terrible bounds logic
+        // bounds logic + conditionals
         if (buttonx + buttonincx + 60 > 500 || force) {
             buttonincx = (int) (Math.random() * 20 + 1) * -1;
         }
